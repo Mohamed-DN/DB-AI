@@ -1,163 +1,130 @@
-# 🧪 Ambiente di Laboratorio DBA AI
+# 🐳 Docker Lab - Ambiente di Test
 
-Questo ambiente Docker simula l'intera infrastruttura Nexpay per test e sviluppo del sistema DBA AI.
+Questa directory contiene la configurazione Docker per l'ambiente di sviluppo e test.
 
-## 📋 Architettura dell'Ambiente
+## 🚀 Avvio
 
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                           ORCHESTRATOR (172.20.0.x)                          │
-│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐         │
-│  │   MongoDB   │  │    Redis    │  │   Ollama    │  │   Qdrant    │         │
-│  │  :27017     │  │   :6379     │  │  :11434     │  │   :6333     │         │
-│  │ 172.20.0.10 │  │ 172.20.0.11 │  │ 172.20.0.12 │  │ 172.20.0.13 │         │
-│  └─────────────┘  └─────────────┘  └─────────────┘  └─────────────┘         │
-└─────────────────────────────────────────────────────────────────────────────┘
-
-┌─────────────────────────────────┐  ┌─────────────────────────────────┐
-│    GATEWAY MILANO (172.20.1.x)  │  │  GATEWAY BRATISLAVA (172.20.2.x)│
-│  ┌─────────────────────────────┐│  │┌─────────────────────────────┐  │
-│  │   SSH Gateway (porta 2221)  ││  ││   SSH Gateway (porta 2222)  │  │
-│  │      172.20.1.1             ││  ││      172.20.2.1             │  │
-│  └─────────────────────────────┘│  │└─────────────────────────────┘  │
-│  ┌────────────┐ ┌────────────┐  │  │ ┌────────────┐ ┌────────────┐  │
-│  │ PG PROD    │ │ PG DEV     │  │  │ │ PG PROD    │ │ PG DEV     │  │
-│  │ payments   │ │ payments   │  │  │ │ cards      │ │ cards      │  │
-│  │172.20.1.10 │ │172.20.1.11 │  │  │ │172.20.2.10 │ │172.20.2.11 │  │
-│  └────────────┘ └────────────┘  │  │ └────────────┘ └────────────┘  │
-└─────────────────────────────────┘  └─────────────────────────────────┘
-```
-
-## 🚀 Avvio Rapido
-
-### Prerequisiti
-- Docker Desktop installato
-- Minimo 8GB RAM disponibili
-- GPU NVIDIA (opzionale, per Ollama accelerato)
-
-### Passaggi
-
-1. **Clonare il repository**
-   ```bash
-   git clone https://github.com/Mohamed-DN/DB-AI.git
-   cd Nexpay_DB_AI/docker-lab
-   ```
-
-2. **Avviare l'ambiente**
-   ```bash
-   docker-compose up -d
-   ```
-
-3. **Verificare che tutti i container siano attivi**
-   ```bash
-   docker-compose ps
-   ```
-
-4. **Scaricare un modello LLM (prima volta)**
-   ```bash
-   docker exec -it nexpay-ollama ollama pull llama3:8b
-   ```
-
-## 🔌 Porte e Connessioni
-
-| Servizio | Porta Host | Indirizzo Interno | Credenziali |
-|----------|------------|-------------------|-------------|
-| MongoDB | 27017 | 172.20.0.10:27017 | admin / change_me |
-| Redis | 6379 | 172.20.0.11:6379 | - |
-| Ollama | 11434 | 172.20.0.12:11434 | - |
-| Qdrant | 6333 | 172.20.0.13:6333 | - |
-| Gateway Milano | 2221 | 172.20.1.1:22 | service_audit / change_me |
-| Gateway Bratislava | 2222 | 172.20.2.1:22 | service_audit / change_me |
-| PG Milano PROD | - | 172.20.1.10:5432 | postgres / change_me |
-| PG Milano DEV | - | 172.20.1.11:5432 | postgres / change_me |
-| PG Bratislava PROD | - | 172.20.2.10:5432 | postgres / change_me |
-| PG Bratislava DEV | - | 172.20.2.11:5432 | postgres / change_me |
-
-## 🧪 Test di Connessione
-
-### Test MongoDB
-```bash
-mongosh "mongodb://admin:change_me@localhost:27017"
-```
-
-### Test Gateway SSH
-```bash
-# Gateway Milano
-ssh -p 2221 service_audit@localhost
-
-# Gateway Bratislava
-ssh -p 2222 service_audit@localhost
-```
-
-### Test PostgreSQL (attraverso Gateway)
-```bash
-# Connessione al Gateway
-ssh -p 2221 service_audit@localhost
-
-# Dal Gateway, connetti al database
-psql -h pg-milano-prod.nexpay.lab -U postgres -d payments_prod
-```
-
-### Test Ollama
-```bash
-curl http://localhost:11434/api/generate -d '{
-  "model": "llama3:8b",
-  "prompt": "Ciao, sono il DBA AI"
-}'
-```
-
-## 🔄 Gestione dell'Ambiente
-
-### Arresto
-```bash
-docker-compose down
-```
-
-### Arresto con rimozione dati
-```bash
-docker-compose down -v
-```
-
-### Visualizzare i log
-```bash
-# Tutti i servizi
-docker-compose logs -f
-
-# Servizio specifico
-docker-compose logs -f mongodb
-```
-
-### Ricostruire i gateway (dopo modifiche)
-```bash
-docker-compose build gateway-milano gateway-bratislava
+```powershell
+cd docker-lab
 docker-compose up -d
 ```
 
-## 📁 Struttura Directory
+## 📦 Servizi Inclusi
 
+### Infrastruttura
+
+| Servizio | Container | Porta | Descrizione |
+|----------|-----------|-------|-------------|
+| MongoDB | `nexpay-mongodb` | 27017 | Database CMDB |
+| Mongo Express | `nexpay-mongo-express` | 8081 | UI MongoDB |
+| Redis | `nexpay-redis` | 6379 | Message queue |
+| Qdrant | `nexpay-qdrant` | 6333 | Vector DB per RAG |
+| Ollama | `nexpay-ollama` | 11434 | LLM locale |
+
+### Database di Test
+
+| Database | Container | Tipo | Gateway |
+|----------|-----------|------|---------|
+| NEXPAY-PG-MILANO-PROD | `nexpay-pg-milano-prod` | PostgreSQL | gw-milano |
+| NEXPAY-PG-MILANO-STG | `nexpay-pg-milano-stg` | PostgreSQL | gw-milano |
+| NEXPAY-PG-MILANO-DEV | `nexpay-pg-milano-dev` | PostgreSQL | gw-milano |
+| NEXPAY-PG-BRATISLAVA-PROD | `nexpay-pg-bratislava-prod` | PostgreSQL | gw-bratislava |
+| NEXPAY-PG-BRATISLAVA-DEV | `nexpay-pg-bratislava-dev` | PostgreSQL | gw-bratislava |
+| NEXPAY-ORACLE-CAIRO-PRIMARY | `nexpay-oracle-cairo-primary` | Oracle XE | gw-cairo |
+| NEXPAY-ORACLE-CAIRO-REPLICA | `nexpay-oracle-cairo-replica` | Oracle XE | gw-cairo |
+
+### Gateway
+
+| Gateway | Container | Datacenter |
+|---------|-----------|------------|
+| gw-milano | `nexpay-gw-milano` | Milano, Italy |
+| gw-bratislava | `nexpay-gw-bratislava` | Bratislava, Slovakia |
+| gw-cairo | `nexpay-gw-cairo` | Cairo, Egypt |
+
+---
+
+## 🏷️ Labels Docker
+
+I container database devono avere queste labels per essere rilevati da Scout:
+
+```yaml
+labels:
+  - "db.type=POSTGRES"           # o ORACLE, MYSQL, etc.
+  - "db.name=nexpay-pg-milano-prod"
+  - "db.env=PROD"                # o DEV, STG
+  - "db.gateway=gw-milano"
 ```
-docker-lab/
-├── docker-compose.yml    # Configurazione principale
-├── gateway-ssh/
-│   ├── Dockerfile        # Immagine gateway SSH
-│   └── scripts/          # Script di test
-└── README.md             # Questa documentazione
+
+---
+
+## 🔧 Comandi Utili
+
+### Verifica status
+
+```powershell
+docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
 ```
 
-## 🏢 Mapping con Infrastruttura Nexpay Reale
+### Verifica logs
 
-| Componente Lab | Corrispettivo Nexpay |
-|----------------|-------------------|
-| gateway-milano | gateway02 (Gateway Milano) |
-| gateway-bratislava | dbgec3 (Gateway Bratislava) |
-| pg-milano-prod | Database Oracle PROD Milano |
-| pg-bratislava-prod | Database Oracle PROD Slovacchia |
-| mongodb | Nuovo CMDB MongoDB |
-| ollama | Server LLM interno |
+```powershell
+docker logs nexpay-mongodb
+docker logs nexpay-ollama
+```
 
-## ⚠️ Note per Deploy Nexpay
+### Stop/Start gateway (per test alert)
 
-1. **Gateway**: In produzione usare chiavi SSH invece di password
-2. **MongoDB**: Configurare replica set per alta disponibilità
-3. **Ollama**: Verificare risorse GPU disponibili
-4. **Rete**: Sostituire gli IP con quelli reali dell'infrastruttura
+```powershell
+docker stop nexpay-gw-cairo    # Trigger DB_DOWN
+docker start nexpay-gw-cairo   # Trigger DB_RECOVERY
+```
+
+### Accesso MongoDB
+
+```powershell
+docker exec -it nexpay-mongodb mongosh nexpay_cmdb
+```
+
+### Pull modelli Ollama
+
+```powershell
+docker exec nexpay-ollama ollama pull llama3:8b
+docker exec nexpay-ollama ollama pull qwen2.5:14b
+```
+
+---
+
+## 🔄 Reset Ambiente
+
+```powershell
+docker-compose down -v    # Stop e rimuovi volumi
+docker-compose up -d      # Riavvia fresh
+```
+
+---
+
+## 📝 Aggiungere un Nuovo Database
+
+1. Aggiungi al `docker-compose.yaml`:
+   ```yaml
+   nexpay-pg-newdb:
+     image: postgres:15
+     container_name: nexpay-pg-newdb
+     labels:
+       - "db.type=POSTGRES"
+       - "db.name=nexpay-pg-newdb"
+       - "db.env=PROD"
+       - "db.gateway=gw-milano"
+     environment:
+       POSTGRES_USER: postgres
+       POSTGRES_PASSWORD: postgres
+     networks:
+       - nexpay-data-network
+   ```
+
+2. Riavvia:
+   ```powershell
+   docker-compose up -d
+   ```
+
+3. Scout lo rileverà automaticamente al prossimo ciclo.
