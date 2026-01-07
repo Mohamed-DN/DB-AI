@@ -48,8 +48,7 @@ services:
       ME_CONFIG_MONGODB_ADMINUSERNAME: admin
       ME_CONFIG_MONGODB_ADMINPASSWORD: change_me
       ME_CONFIG_MONGODB_URL: mongodb://admin:change_me@mongodb:27017/
-      ME_CONFIG_BASICAUTH_USERNAME: admin
-      ME_CONFIG_BASICAUTH_PASSWORD: change_me
+      ME_CONFIG_BASICAUTH: "false"
     networks:
       nexpay-lab:
         ipv4_address: 172.20.0.15
