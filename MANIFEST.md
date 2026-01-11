@@ -13,6 +13,7 @@
 | Ollama LLM | 12434 | nexpay-ollama2 |
 | Qdrant | 7333 | nexpay-qdrant2 |
 | Open WebUI | 4001 | nexpay-open-webui2 |
+| **Langfuse** | **3001** | nexpay-langfuse2 |
 
 ### Application
 | Service | Port |
