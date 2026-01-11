@@ -327,10 +327,22 @@ services:
     ports:
       - "${LANGFUSE_PORT:-3001}:3000"
     environment:
+      # Database
       DATABASE_URL: postgresql://langfuse:change_me@langfuse-db:5432/langfuse
+      # Auth
       NEXTAUTH_URL: http://localhost:3001
       NEXTAUTH_SECRET: change_me_change_me_change_me_change_me
       SALT: change_me_change_me_change_me_change_me
+      # Headless Initialization - Auto-create org, project, user, API keys
+      LANGFUSE_INIT_ORG_ID: nexpay-org
+      LANGFUSE_INIT_ORG_NAME: Nexpay DBA
+      LANGFUSE_INIT_PROJECT_ID: nexpay-dba-ai
+      LANGFUSE_INIT_PROJECT_NAME: Nexpay DBA AI
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: pk-lf-nexpay-dba-ai-v2
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: change_me
+      LANGFUSE_INIT_USER_EMAIL: admin@nexpay.lab
+      LANGFUSE_INIT_USER_NAME: Nexpay DBA Admin
+      LANGFUSE_INIT_USER_PASSWORD: change_me
     depends_on:
       - langfuse-db
     networks:
