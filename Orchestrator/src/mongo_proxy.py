@@ -6,13 +6,19 @@ class MongoProxy:
     """Proxy to interact with MongoDB via Docker CLI when PyMongo fails"""
     
     def __init__(self):
-        self.container = "nexpay-cmdb-mongo"
-        self.auth_args = ["--username", "admin", "--password", "admin123", "--authenticationDatabase", "admin"]
+        # V2 Support: Read from environment or use defaults
+        # V1 defaults: nexpay-cmdb-mongo / nexpay_cmdb / admin / admin123
+        # V2 values:   nexpay-mongodb2 / nexpay_cmdb_v2 / admin / change_me
+        self.container = os.environ.get("MONGO_CONTAINER", "nexpay-cmdb-mongo")
+        self.database = os.environ.get("MONGODB_DB", "nexpay_cmdb")
+        mongo_user = os.environ.get("MONGO_USERNAME", "admin")
+        mongo_pass = os.environ.get("MONGO_PASSWORD", "admin123")
+        self.auth_args = ["--username", mongo_user, "--password", mongo_pass, "--authenticationDatabase", "admin"]
     
     def execute_eval(self, eval_js):
         cmd = [
             "docker", "exec", self.container, 
-            "mongosh", "nexpay_cmdb"
+            "mongosh", self.database
         ] + self.auth_args + ["--quiet", "--eval", f"JSON.stringify({eval_js})"]
         
         try:
