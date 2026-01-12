@@ -792,24 +792,26 @@ def set_system_status(item: dict):
     if status not in ["RUNNING", "PAUSED"]:
         raise HTTPException(status_code=400, detail="Invalid status")
     
-    # Containers to control (exclude frontend services)
+    # Containers to control - V2 names with suffix (exclude frontend services)
+    # Check GATEWAY_SUFFIX from environment
+    suffix = os.getenv('GATEWAY_SUFFIX', '2')
+    
     lab_containers = [
-        "nexpay-mongodb",
-        "nexpay-redis", 
-        "nexpay-ollama",
-        "nexpay-open-webui",
-        "nexpay-qdrant",
-        "nexpay-gw-milano",
-        "nexpay-gw-bratislava",
-        "nexpay-pg-milano-prod",
-        "nexpay-pg-milano-stg",
-        "nexpay-pg-milano-dev",
-        "nexpay-mongo-express",
-        "nexpay-pg-bratislava-prod",
-        "nexpay-pg-bratislava-dev",
-        "nexpay-gw-cairo",
-        "nexpay-oracle-cairo-primary",
-        "nexpay-oracle-cairo-replica"
+        f"nexpay-mongodb{suffix}",
+        f"nexpay-redis{suffix}", 
+        f"nexpay-ollama{suffix}",
+        f"nexpay-qdrant{suffix}",
+        f"nexpay-gw-milano{suffix}",
+        f"nexpay-gw-bratislava{suffix}",
+        f"nexpay-gw-cairo{suffix}",
+        f"nexpay-pglab-milano{suffix}",
+        f"nexpay-pglab-bratislava{suffix}",
+        f"nexpay-oracle-cairo-primary{suffix}",
+        f"nexpay-oracle-cairo-replica{suffix}",
+        f"nexpay-mongo-express{suffix}",
+        f"nexpay-grafana{suffix}",
+        f"nexpay-prometheus{suffix}",
+        f"nexpay-langfuse{suffix}",
     ]
     
     results = []
