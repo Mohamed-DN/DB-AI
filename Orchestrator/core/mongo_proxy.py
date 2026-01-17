@@ -9,10 +9,10 @@ class MongoProxy:
         # V2 Support: Read from environment or use defaults
         # V1 defaults: nexpay-cmdb-mongo / nexpay_cmdb / admin / admin123
         # V2 values:   nexpay-mongodb2 / nexpay_cmdb_v2 / admin / change_me
-        self.container = os.environ.get("MONGO_CONTAINER", "nexpay-cmdb-mongo")
+        self.container = os.environ.get("MONGO_CONTAINER", "nexpay-mongodb")
         self.database = os.environ.get("MONGODB_DB", "nexpay_cmdb")
         mongo_user = os.environ.get("MONGO_USERNAME", "admin")
-        mongo_pass = os.environ.get("MONGO_PASSWORD", "admin123")
+        mongo_pass = os.environ.get("MONGO_PASSWORD", "change_me")
         self.auth_args = ["--username", mongo_user, "--password", mongo_pass, "--authenticationDatabase", "admin"]
     
     def execute_eval(self, eval_js):

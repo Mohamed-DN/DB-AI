@@ -1,0 +1,171 @@
+--- START DIAGONSTICS ---
+✅ DiscoveryAgent V2 initialized (Autonomous Mode)
+
+======================================================================
+🔍 Discovery Agent V2 (AUTONOMOUS) - 2026-01-15 14:30:18
+======================================================================
+
+🐳 Scanning LOCAL Docker for database containers...
+MongoProxy Error: MongoServerError: Authentication failed.
+
+   🆕 NEW: nexpay-redis (REDIS)
+   🆕 NEW: nexpay-pg-milano-stg (POSTGRES)
+   🔐 Trying Postgres: postgres@... ✅
+      📊 Extracted: version=PostgreSQL 15.15 (Debian 15.15...
+   🆕 NEW: nexpay-mongodb (MONGODB)
+   🆕 NEW: nexpay-qdrant (QDRANT)
+   🆕 NEW: nexpay-pg-milano-prod (POSTGRES)
+   🆕 NEW: nexpay-oracle-cairo-replica (ORACLE)
+   🆕 NEW: nexpay-pg-bratislava-prod (POSTGRES)
+   🆕 NEW: nexpay-pg-milano-dev (POSTGRES)
+   🔐 Trying Postgres: postgres@... ✅
+      📊 Extracted: version=PostgreSQL 15.15 (Debian 15.15...
+   🆕 NEW: nexpay-oracle-cairo-primary (ORACLE)
+   🆕 NEW: nexpay-pg-bratislava-dev (POSTGRES)
+   🔐 Trying Postgres: postgres@... ✅
+      📊 Extracted: version=PostgreSQL 15.15 (Debian 15.15...
+   🆕 NEW: nexpay-pg-exporter2 (POSTGRES)
+   🔐 Trying Postgres: postgres@... ❌ (connection to server at "127.0.0.1", port 9187 failed: timeout expired
+)
+   🔐 Trying Postgres: postgres@... ❌ (connection to server at "127.0.0.1", port 9187 failed: timeout expired
+)
+   🔐 Trying Postgres: aiauto@... ❌ (connection to server at "127.0.0.1", port 9187 failed: timeout expired
+)
+   ⚠️ PostgreSQL extraction failed: connection to server at "127.0.0.1", port 9187 failed: timeout expired
+
+   🆕 NEW: nexpay-pg-bratislava-prod2 (POSTGRES)
+   🆕 NEW: nexpay-pg-milano-prod2 (POSTGRES)
+   🆕 NEW: nexpay-pg-bratislava-dev2 (POSTGRES)
+   🔐 Trying Postgres: postgres@... ✅
+      📊 Extracted: version=PostgreSQL 15.15 (Debian 15.15...
+   🆕 NEW: nexpay-oracle-cairo-replica2 (ORACLE)
+   🆕 NEW: nexpay-pg-milano-dev2 (POSTGRES)
+   🔐 Trying Postgres: postgres@... ✅
+      📊 Extracted: version=PostgreSQL 15.15 (Debian 15.15...
+   🆕 NEW: nexpay-mongodb2 (MONGODB)
+   🆕 NEW: nexpay-pg-milano-stg2 (POSTGRES)
+   🔐 Trying Postgres: postgres@... ✅
+      📊 Extracted: version=PostgreSQL 15.15 (Debian 15.15...
+   🆕 NEW: nexpay-langfuse-db2 (POSTGRES)
+   🆕 NEW: nexpay-redis2 (REDIS)
+   🆕 NEW: nexpay-qdrant2 (QDRANT)
+   🆕 NEW: nexpay-oracle-cairo-primary2 (ORACLE)
+   ⏭️ meat_db is stopped, skipping
+   ✅ Inserted NEXPAY-REDIS into inventory (PyMongo)
+   ✅ Inserted NEXPAY-PG-MILANO-STG into inventory (PyMongo)
+   ✅ Inserted NEXPAY-MONGODB into inventory (PyMongo)
+   ✅ Inserted NEXPAY-QDRANT into inventory (PyMongo)
+   ✅ Inserted NEXPAY-PG-MILANO-PROD into inventory (PyMongo)
+   ✅ Inserted NEXPAY-ORACLE-CAIRO-REPLICA into inventory (PyMongo)
+   ✅ Inserted NEXPAY-PG-BRATISLAVA-PROD into inventory (PyMongo)
+   ✅ Inserted NEXPAY-PG-MILANO-DEV into inventory (PyMongo)
+   ✅ Inserted NEXPAY-ORACLE-CAIRO-PRIMARY into inventory (PyMongo)
+   ✅ Inserted NEXPAY-PG-BRATISLAVA-DEV into inventory (PyMongo)
+   ✅ Inserted NEXPAY-PG-EXPORTER2 into inventory (PyMongo)
+   ✅ Inserted NEXPAY-PG-BRATISLAVA-PROD2 into inventory (PyMongo)
+   ✅ Inserted NEXPAY-PG-MILANO-PROD2 into inventory (PyMongo)
+   ✅ Inserted NEXPAY-PG-BRATISLAVA-DEV2 into inventory (PyMongo)
+   ✅ Inserted NEXPAY-ORACLE-CAIRO-REPLICA2 into inventory (PyMongo)
+   ✅ Inserted NEXPAY-PG-MILANO-DEV2 into inventory (PyMongo)
+   ✅ Inserted NEXPAY-MONGODB2 into inventory (PyMongo)
+   ✅ Inserted NEXPAY-PG-MILANO-STG2 into inventory (PyMongo)
+   ✅ Inserted NEXPAY-LANGFUSE-DB2 into inventory (PyMongo)
+   ✅ Inserted NEXPAY-REDIS2 into inventory (PyMongo)
+   ✅ Inserted NEXPAY-QDRANT2 into inventory (PyMongo)
+   ✅ Inserted NEXPAY-ORACLE-CAIRO-PRIMARY2 into inventory (PyMongo)
+DEBUG: get_gateways (PyMongo) found: ['nexpay-gw-milano2', 'nexpay-gw-bratislava2', 'nexpay-gw-cairo2', 'gateway-cairo', 'nexpay-gw-cairo']
+
+📡 Found 5 gateways to scan
+
+🌉 Gateway: nexpay-gw-milano2
+   📋 0 target hosts configured
+
+🌉 Gateway: nexpay-gw-bratislava2
+   📋 0 target hosts configured
+
+🌉 Gateway: nexpay-gw-cairo2
+   📋 0 target hosts configured
+
+🌉 Gateway: gateway-cairo
+   📋 2 target hosts configured
+MongoProxy Error: MongoServerError: Authentication failed.
+
+
+🔐 SSH connecting to 192.168.56.101...
+   ✅ SSH connected to 192.168.56.101
+   🆕 Process: ORACLE on port 1521
+   🆕 Process: MYSQL on port 3306
+   🔗 (sys) Trying Oracle: 192.168.56.101:1521/cdbrac...✅
+      Running on: CDBRAC (CDB: YES)
+   🆕 CDB Found: CDBRAC
+      🔄 RAC detected: 2 nodes
+      🆕 RAC Node: cdbrac1 on ol7-19-rac1.localdomain
+      🆕 RAC Node: cdbrac2 on ol7-19-rac2.localdomain
+      ⚠️ PDB query error: ORA-00904: "PDB_NAME": invalid identifie
+   🔄 Upgrading 192-168-56-101-oracle-1521 -> CDBRAC (Rich Metadata)
+   🔄 Upgrading CDBRAC -> CDBRAC_RAC1 (Rich Metadata)
+   🔄 Upgrading CDBRAC_RAC1 -> CDBRAC_RAC2 (Rich Metadata)
+   ✅ Inserted 192-168-56-101-MYSQL-3306 into inventory (PyMongo)
+   ✅ Inserted CDBRAC_RAC2 into inventory (PyMongo)
+MongoProxy Error: MongoServerError: Authentication failed.
+
+
+🔐 SSH connecting to 192.168.56.102...
+   ✅ SSH connected to 192.168.56.102
+   🆕 Process: ORACLE on port 1521
+   🆕 Process: MYSQL on port 3306
+   🔗 (sys) Trying Oracle: 192.168.56.102:1521/cdbrac...✅
+      Running on: CDBRAC (CDB: YES)
+   🆕 CDB Found: CDBRAC
+      🔄 RAC detected: 2 nodes
+      🆕 RAC Node: cdbrac2 on ol7-19-rac2.localdomain
+      🆕 RAC Node: cdbrac1 on ol7-19-rac1.localdomain
+      ⚠️ PDB query error: ORA-00904: "PDB_NAME": invalid identifie
+   🔄 Upgrading 192-168-56-102-oracle-1521 -> CDBRAC (Rich Metadata)
+   🔄 Upgrading CDBRAC -> CDBRAC_RAC2 (Rich Metadata)
+   🔄 Upgrading CDBRAC_RAC2 -> CDBRAC_RAC1 (Rich Metadata)
+   ✅ Inserted 192-168-56-102-MYSQL-3306 into inventory (PyMongo)
+   ✅ Inserted CDBRAC_RAC1 into inventory (PyMongo)
+
+🌉 Gateway: nexpay-gw-cairo
+   📋 2 target hosts configured
+MongoProxy Error: MongoServerError: Authentication failed.
+
+
+🔐 SSH connecting to 192.168.56.101...
+   ✅ SSH connected to 192.168.56.101
+   🆕 Process: ORACLE on port 1521
+   🆕 Process: MYSQL on port 3306
+   🔗 (sys) Trying Oracle: 192.168.56.101:1521/cdbrac...✅
+      Running on: CDBRAC (CDB: YES)
+   🆕 CDB Found: CDBRAC
+      🔄 RAC detected: 2 nodes
+      🆕 RAC Node: cdbrac1 on ol7-19-rac1.localdomain
+      🆕 RAC Node: cdbrac2 on ol7-19-rac2.localdomain
+      ⚠️ PDB query error: ORA-00904: "PDB_NAME": invalid identifie
+   🔄 Upgrading 192-168-56-101-oracle-1521 -> CDBRAC (Rich Metadata)
+   🔄 Upgrading CDBRAC -> CDBRAC_RAC1 (Rich Metadata)
+   🔄 Upgrading CDBRAC_RAC1 -> CDBRAC_RAC2 (Rich Metadata)
+   ✅ Inserted 192-168-56-101-MYSQL-3306 into inventory (PyMongo)
+   ✅ Inserted CDBRAC_RAC2 into inventory (PyMongo)
+MongoProxy Error: MongoServerError: Authentication failed.
+
+
+🔐 SSH connecting to 192.168.56.102...
+   ✅ SSH connected to 192.168.56.102
+   🆕 Process: ORACLE on port 1521
+   🆕 Process: MYSQL on port 3306
+   🔗 (sys) Trying Oracle: 192.168.56.102:1521/cdbrac...✅
+      Running on: CDBRAC (CDB: YES)
+   🆕 CDB Found: CDBRAC
+      🔄 RAC detected: 2 nodes
+      🆕 RAC Node: cdbrac2 on ol7-19-rac2.localdomain
+      🆕 RAC Node: cdbrac1 on ol7-19-rac1.localdomain
+      ⚠️ PDB query error: ORA-00904: "PDB_NAME": invalid identifie
+   🔄 Upgrading 192-168-56-102-oracle-1521 -> CDBRAC (Rich Metadata)
+   🔄 Upgrading CDBRAC -> CDBRAC_RAC2 (Rich Metadata)
+   🔄 Upgrading CDBRAC_RAC2 -> CDBRAC_RAC1 (Rich Metadata)
+   ✅ Inserted 192-168-56-102-MYSQL-3306 into inventory (PyMongo)
+   ✅ Inserted CDBRAC_RAC1 into inventory (PyMongo)
+
+✅ Discovery complete. Found and inserted 30 new databases.
