@@ -1,6 +1,6 @@
 $env:PYTHONPATH = "c:\AI-Nexpay\Nexpay_DB_AI"
 $env:PYTHONIOENCODING = "utf-8"
-$env:MONGO_URI = "mongodb://admin:change_me@127.0.0.1:27017/?authSource=admin"
+$env:MONGO_URI = "mongodb://admin:change_me@127.0.0.1:28017/?authSource=admin"
 
 Write-Host "STEP 0: CLEANUP"
 docker stop nexpay-pg-milano-stg 2>$null
