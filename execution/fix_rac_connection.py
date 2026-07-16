@@ -3,7 +3,7 @@ import sys
 
 try:
     client = MongoClient('localhost', 28017, username='admin', password='change_me')
-    db = client.nexpay_cmdb_v2
+    db = client.m-dn_cmdb_v2
     collection = db.inventory_databases
 except Exception as e:
     print(f"Connection failed: {e}")

@@ -5,10 +5,10 @@ import os
 def ensure_gateway():
     print("🔌 Connecting to MongoDB...")
     client = MongoClient("mongodb://admin:change_me@localhost:28017/")
-    db = client["nexpay_cmdb_v2"]
+    db = client["m-dn_cmdb_v2"]
     
     gateway_cairo = {
-        "_id": "nexpay-gw-cairo",
+        "_id": "m-dn-gw-cairo",
         "name": "Cairo Gateway",
         "region": "CAIRO",
         "type": "SSH",
@@ -41,7 +41,7 @@ def ensure_gateway():
         {"$set": gateway_cairo},
         upsert=True
     )
-    print("✅ Gateway 'nexpay-gw-cairo' upserted successfully.")
+    print("✅ Gateway 'm-dn-gw-cairo' upserted successfully.")
     
     # Allow time for propagation if needed (not really needed for Mongo)
     print("Gateway Config:")

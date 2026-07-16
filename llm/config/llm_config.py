@@ -1,5 +1,5 @@
 """
-LLM Configuration for Nexpay DBA AI
+LLM Configuration for M-DN DBA AI
 Optimized for RTX 5070 Ti (16GB VRAM)
 """
 import os

@@ -19,7 +19,7 @@ from prometheus_client import (
 )
 
 # Configuration
-CHECKMK_URL = os.getenv("CHECKMK_URL", "http://localhost:8080/nexpay_monitor/check_mk/api/1.0")
+CHECKMK_URL = os.getenv("CHECKMK_URL", "http://localhost:8080/m-dn_monitor/check_mk/api/1.0")
 CHECKMK_USER = os.getenv("CHECKMK_USER", "cmkadmin")
 CHECKMK_PASSWORD = os.getenv("CHECKMK_PASSWORD", "change_me")
 EXPORTER_PORT = int(os.getenv("CHECKMK_EXPORTER_PORT", "9106"))
@@ -196,7 +196,7 @@ def parse_perf_data(perf_string: str) -> dict:
 def collect_metrics():
     """Collect all metrics from CheckMK"""
     start_time = time.time()
-    site = "nexpay_monitor"
+    site = "m-dn_monitor"
     
     # Fetch hosts
     hosts = fetch_hosts()
@@ -204,8 +204,8 @@ def collect_metrics():
     for host_data in hosts:
         host_name = host_data.get("title") or host_data.get("id", "unknown")
         
-        # Skip non-Nexpay hosts
-        if not host_name.lower().startswith("nexpay-"):
+        # Skip non-M-DN hosts
+        if not host_name.lower().startswith("m-dn-"):
             continue
         
         # Get host extensions

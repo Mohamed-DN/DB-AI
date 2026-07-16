@@ -31,7 +31,7 @@ class EmailSender:
             msg = MIMEMultipart()
             msg['From'] = self.from_email
             msg['To'] = to_email or ""
-            msg['Subject'] = f"Nexpay DBA AI Alert: {subject}"
+            msg['Subject'] = f"M-DN DBA AI Alert: {subject}"
 
             html_body = f"""
             <html>
@@ -44,7 +44,7 @@ class EmailSender:
                     <p style="font-size: 16px;">{body}</p>
                     <hr>
                     <p style="color: gray; font-size: 12px;">
-                        Sent by Nexpay DBA AI CriticalAlert Agent<br>
+                        Sent by M-DN DBA AI CriticalAlert Agent<br>
                         Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
                     </p>
                 </div>

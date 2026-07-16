@@ -8,7 +8,7 @@ from pymongo import MongoClient
 from datetime import datetime
 
 MONGO_URI = "mongodb://admin:change_me@localhost:28017/"
-MONGO_DB = "nexpay_cmdb_v2"
+MONGO_DB = "m-dn_cmdb_v2"
 
 VMS = [
     {

@@ -67,7 +67,7 @@ class ScraperConfig:
     
     # MongoDB for target discovery
     mongo_uri: str = "mongodb://admin:change_me@localhost:28017/"
-    mongo_db: str = "nexpay_cmdb_v2"
+    mongo_db: str = "m-dn_cmdb_v2"
     discover_from_mongo: bool = True
     
     # Scraping settings
@@ -644,7 +644,7 @@ def main():
     parser.add_argument("--graphite-host", default="localhost", help="Graphite/VictoriaMetrics host")
     parser.add_argument("--graphite-port", type=int, default=2003, help="Graphite port")
     parser.add_argument("--mongo-uri", help="MongoDB URI for target discovery")
-    parser.add_argument("--mongo-db", default="nexpay_cmdb_v2", help="MongoDB database name")
+    parser.add_argument("--mongo-db", default="m-dn_cmdb_v2", help="MongoDB database name")
     parser.add_argument("--debug", action="store_true", help="Enable debug logging")
     
     args = parser.parse_args()

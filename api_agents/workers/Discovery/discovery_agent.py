@@ -407,7 +407,7 @@ class DiscoveryAgent:
             # Hardcoded based on what worked in logs (admin/change_me)
             # ideally read from env but fallback to known working
             client = MongoClient("mongodb://admin:change_me@localhost:28017/")
-            db_name = os.environ.get("MONGODB_DB", "nexpay_cmdb_v2")
+            db_name = os.environ.get("MONGODB_DB", "m-dn_cmdb_v2")
             db = client[db_name]
             gateways = list(db.gateways.find({}))
             client.close()
@@ -821,7 +821,7 @@ class DiscoveryAgent:
         try:
             from pymongo import MongoClient
             client = MongoClient("mongodb://admin:change_me@localhost:28017/")
-            db = client["nexpay_cmdb_v2"]
+            db = client["m-dn_cmdb_v2"]
             db.inventory_databases.insert_one(doc)
             
             name = doc.get("identity", {}).get("db_unique_name", "UNKNOWN")

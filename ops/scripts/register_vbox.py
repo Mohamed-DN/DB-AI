@@ -3,7 +3,7 @@ from datetime import datetime
 
 # Connect
 client = pymongo.MongoClient("mongodb://admin:change_me@localhost:28017/?authSource=admin")
-db = client["nexpay_cmdb_v2"]
+db = client["m-dn_cmdb_v2"]
 
 # 1. Register Tunneled OEM
 inst = {

@@ -6,7 +6,7 @@ import bcrypt
 
 # MongoDB connection
 MONGO_URI = os.getenv("MONGO_URI", "mongodb://admin:change_me@localhost:28017/?authSource=admin")
-DB_NAME = "nexpay_cmdb_v2"
+DB_NAME = "m-dn_cmdb_v2"
 NEW_PASSWORD = "change_me"
 
 def main():
@@ -38,7 +38,7 @@ def main():
                 from datetime import datetime
                 db.users.insert_one({
                     "username": "admin",
-                    "email": "admin@nexpay.lab",
+                    "email": "admin@m-dn.lab",
                     "full_name": "System Administrator",
                     "role": "admin",
                     "databases_scope": ["*"],

@@ -8,10 +8,10 @@ def fix_container_names():
     mongo = MongoProxy()
     
     updates = [
-        ("NEXPAY-PG-MILANO-DEV", "nexpay-pg-milano-dev"),
-        ("NEXPAY-PG-BRATISLAVA-DEV", "nexpay-pg-bratislava-dev"),
+        ("M-DN-PG-MILANO-DEV", "m-dn-pg-milano-dev"),
+        ("M-DN-PG-BRATISLAVA-DEV", "m-dn-pg-bratislava-dev"),
         # Also check STG if it exists
-        ("NEXPAY-PG-MILANO-STG", "nexpay-pg-milano-stg")
+        ("M-DN-PG-MILANO-STG", "m-dn-pg-milano-stg")
     ]
     
     print("Fixing missing db_name (container name)...")

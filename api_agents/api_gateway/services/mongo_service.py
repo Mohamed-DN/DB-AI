@@ -34,7 +34,7 @@ class MongoService:
         port = os.getenv("MONGODB_PORT", "28017")
         user = os.getenv("MONGO_USERNAME", "admin")
         password = os.getenv("MONGO_PASSWORD", "change_me")
-        db_name = os.getenv("MONGODB_DB", "nexpay_cmdb_v2")
+        db_name = os.getenv("MONGODB_DB", "m-dn_cmdb_v2")
         
         self.connection_string = f"mongodb://{user}:{password}@{host}:{port}/?authSource=admin"
         self.db_name = db_name

@@ -1,7 +1,7 @@
 from pymongo import MongoClient
 try:
     c = MongoClient('localhost', 28017, username='admin', password='change_me')
-    db = c['nexpay_cmdb_v2']
+    db = c['m-dn_cmdb_v2']
     print(f'Total DBs: {db.inventory_databases.count_documents({})}')
     
     oracles = list(db.inventory_databases.find({'identity.family': 'ORACLE'}))

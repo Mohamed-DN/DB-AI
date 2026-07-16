@@ -5,7 +5,7 @@ import os
 # Connect to MongoDB (using default or env var)
 MONGO_URI = os.getenv("MONGO_URI", "mongodb://admin:change_me@localhost:28017/?authSource=admin")
 client = pymongo.MongoClient(MONGO_URI)
-db = client["nexpay_cmdb_v2"]
+db = client["m-dn_cmdb_v2"]
 
 instance = {
     "name": "OEM Docker Beast",

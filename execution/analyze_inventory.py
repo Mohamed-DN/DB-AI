@@ -4,7 +4,7 @@ from pprint import pprint
 
 # Connect to MongoDB
 client = MongoClient('localhost', 28017, username='admin', password='change_me', authSource='admin')
-db = client.nexpay_cmdb_v2
+db = client.m-dn_cmdb_v2
 collection = db.inventory_databases
 
 # Write to file

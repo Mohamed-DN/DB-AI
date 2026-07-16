@@ -26,7 +26,7 @@ class OracleExtractor:
             # Using 'sh -c' to handle piping properly inside docker exec if needed, 
             # but usually passing input via stdin is cleaner.
             # We assume user is 'system' or 'sys as sysdba' via a wrapper or direct env var.
-            # For this container: user nexpay_app or system? 
+            # For this container: user m-dn_app or system? 
             # We'll use 'sqlplus -S / as sysdba' assuming OS auth is set up in these containers (gvenzl/oracle-free usually allows it for oracle user)
             
             cmd = [

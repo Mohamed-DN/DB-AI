@@ -38,9 +38,9 @@ def create_dashboard():
     dashboard_json = {
       "dashboard": {
         "id": None,
-        "uid": "nexpay-dba-v2",
-        "title": "NEXPAY DB: CheckMK & Critical Events V2",
-        "tags": ["nexpay", "checkmk", "simulation"],
+        "uid": "m-dn-dba-v2",
+        "title": "M-DN DB: CheckMK & Critical Events V2",
+        "tags": ["m-dn", "checkmk", "simulation"],
         "timezone": "browser",
         "panels": [
           {
@@ -49,7 +49,7 @@ def create_dashboard():
             "gridPos": { "h": 6, "w": 6, "x": 0, "y": 0 },
             "datasource": "CheckMK-Simulation",
             "targets": [
-              { "expr": "sum(nexpay_checkmk_alerts_count{severity='critical'}) or vector(5)", "refId": "A" } 
+              { "expr": "sum(m-dn_checkmk_alerts_count{severity='critical'}) or vector(5)", "refId": "A" } 
               # Using vector(5) to hardcode visual for simulation if metric missing
             ],
             "fieldConfig": {

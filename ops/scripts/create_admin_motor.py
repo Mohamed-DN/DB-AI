@@ -16,7 +16,7 @@ async def create_admin():
     
     # Connect to MongoDB
     client = AsyncIOMotorClient("mongodb://admin:change_me@localhost:28017/?authSource=admin")
-    db = client["nexpay_cmdb_v2"]
+    db = client["m-dn_cmdb_v2"]
     
     # Delete existing admin
     result = await db.users.delete_many({"username": "admin"})
@@ -25,7 +25,7 @@ async def create_admin():
     # Insert new admin
     user_doc = {
         "username": "admin",
-        "email": "admin@nexpay.lab",
+        "email": "admin@m-dn.lab",
         "full_name": "System Administrator",
         "role": "admin",
         "databases_scope": ["*"],

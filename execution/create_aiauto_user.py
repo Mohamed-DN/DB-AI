@@ -19,11 +19,11 @@ print("=" * 70)
 # POSTGRESQL (Docker Containers)
 # ============================================================================
 pg_containers = [
-    "nexpay-pg-milano-prod",
-    "nexpay-pg-milano-dev", 
-    "nexpay-pg-milano-stg",
-    "nexpay-pg-bratislava-prod",
-    "nexpay-pg-bratislava-dev"
+    "m-dn-pg-milano-prod",
+    "m-dn-pg-milano-dev", 
+    "m-dn-pg-milano-stg",
+    "m-dn-pg-bratislava-prod",
+    "m-dn-pg-bratislava-dev"
 ]
 
 print("\n[PostgreSQL - Docker Containers]")
@@ -56,8 +56,8 @@ for container in pg_containers:
 # ORACLE DOCKER (Cairo Containers)
 # ============================================================================
 oracle_containers = [
-    "nexpay-oracle-cairo-primary",
-    "nexpay-oracle-cairo-replica"
+    "m-dn-oracle-cairo-primary",
+    "m-dn-oracle-cairo-replica"
 ]
 
 print("\n[Oracle - Docker Containers (Cairo)]")

@@ -11,7 +11,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Create Celery app
-app = Celery('nexpay_dba')
+app = Celery('m-dn_dba')
 
 # Redis configuration
 REDIS_HOST = os.getenv('REDIS_HOST', 'localhost')

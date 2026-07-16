@@ -70,16 +70,16 @@ def main():
     suffix = os.getenv('GATEWAY_SUFFIX', '2')
     
     pg_containers = [
-        f"nexpay-pg-milano-prod{suffix}",
-        f"nexpay-pg-milano-dev{suffix}",
-        f"nexpay-bratislava-prod{suffix}", # Error in parsing potential name in mind? checking list
-        f"nexpay-pg-bratislava-prod{suffix}",
-        f"nexpay-pg-bratislava-dev{suffix}"
+        f"m-dn-pg-milano-prod{suffix}",
+        f"m-dn-pg-milano-dev{suffix}",
+        f"m-dn-bratislava-prod{suffix}", # Error in parsing potential name in mind? checking list
+        f"m-dn-pg-bratislava-prod{suffix}",
+        f"m-dn-pg-bratislava-dev{suffix}"
     ]
     
     ora_containers = [
-        f"nexpay-oracle-cairo-primary{suffix}",
-        f"nexpay-oracle-cairo-replica{suffix}"
+        f"m-dn-oracle-cairo-primary{suffix}",
+        f"m-dn-oracle-cairo-replica{suffix}"
     ]
 
     print("🚀 Starting DB Monitoring Setup...")

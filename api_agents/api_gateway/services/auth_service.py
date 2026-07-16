@@ -15,7 +15,7 @@ from ..models.user import (
 )
 
 # Configuration
-SECRET_KEY = os.getenv("JWT_SECRET_KEY", "change_me_change_me_change_me_change_me")
+SECRET_KEY = os.getenv("JWT_SECRET_KEY", "change_me")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("JWT_EXPIRE_MINUTES", "480"))  # 8 hours default
 
@@ -40,7 +40,7 @@ class AuthService:
                 port = os.getenv("MONGODB_PORT", "28017")
                 self.mongo_uri = f"mongodb://{user}:{password}@{host}:{port}/?authSource=admin"
             
-        self.db_name = db_name or os.getenv("MONGODB_DB", "nexpay_cmdb_v2")
+        self.db_name = db_name or os.getenv("MONGODB_DB", "m-dn_cmdb_v2")
         self._client: Optional[AsyncIOMotorClient] = None
         self._db = None
     
@@ -216,7 +216,7 @@ class AuthService:
             # Create default admin
             await self.create_user(UserCreate(
                 username="admin",
-                email="admin@nexpay.lab",
+                email="admin@m-dn.lab",
                 full_name="System Administrator",
                 role=UserRole.ADMIN,
                 password="change_me",  # Should be changed immediately

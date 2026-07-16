@@ -31,7 +31,7 @@ victoriametrics:
 ## Configurazione CheckMK Raw Edition
 
 ### Passo 1: Accedi a CheckMK
-1. Vai su: `http://localhost:8080/nexpay_monitor`
+1. Vai su: `http://localhost:8080/m-dn_monitor`
 2. Login: `cmkadmin` / `change_me`
 
 ### Passo 2: Configura Export Graphite
@@ -43,7 +43,7 @@ victoriametrics:
 | Parametro | Valore |
 |-----------|--------|
 | **Protocol** | `Graphite plaintext` |
-| **Address** | `victoriametrics.nexpay.lab` |
+| **Address** | `victoriametrics.m-dn.lab` |
 | **Port** | `2003` |
 | **Prefix** | `checkmk` (opzionale) |
 
@@ -88,7 +88,7 @@ checkmk_service_state == 2
 
 ### Metriche non visibili
 - Aspetta 60 secondi (intervallo CheckMK)
-- Verifica logs: `docker logs nexpay-victoriametrics 2>&1 | tail -20`
+- Verifica logs: `docker logs m-dn-victoriametrics 2>&1 | tail -20`
 
 ### Formato metriche Graphite
 VictoriaMetrics converte automaticamente:

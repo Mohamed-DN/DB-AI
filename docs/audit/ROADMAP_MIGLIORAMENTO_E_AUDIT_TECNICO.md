@@ -3,7 +3,7 @@
 ## Database e Modello Dati (MongoDB)
 **Analisi Stato Attuale:** L'API usa `MongoService` (Motor) mentre molti agenti usano `MongoProxy` basato su `docker exec` (mongosh). La struttura di riferimento e descritta in `mongo/schemas/definitions/...`, ma nel codice coesistono campi duplicati (`identity`, `database_core`, `cluster_identity`).
 **Problemi Identificati:**
-- Mismatch tra DB name e container: `MongoService` default `nexpay_cmdb_v2`/`nexpay-mongodb` vs `MongoProxy` default `nexpay_cmdb`.
+- Mismatch tra DB name e container: `MongoService` default `m-dn_cmdb_v2`/`m-dn-mongodb` vs `MongoProxy` default `m-dn_cmdb`.
 - `MongoProxy` esegue JS via string interpolation con `eval` (fragile, lento, rischio injection).
 - Drift di schema e normalizzazione ad-hoc in `api_agents/api_gateway/routers/inventory.py`.
 - Dipendenze a path non esistenti (`MongoDB/src` in `api_agents/workers/Collector/src/cmdb_updater.py` e `Tests/validate_system.py`).

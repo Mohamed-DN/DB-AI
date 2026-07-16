@@ -1,4 +1,4 @@
-# Nexpay DBA AI - Deep Dive Architectural Audit
+# M-DN DBA AI - Deep Dive Architectural Audit
 
 **Date**: 2026-01-18
 **Auditor**: AI Principal Architect
@@ -9,7 +9,7 @@
 ## Step 1: Architectural Taxonomy & Deconstruction
 
 ```
-c:\AI-Nexpay\Nexpay_DB_AI\
+c:\AI-M-DN\M-DN_DB_AI\
 ├── 🖥️ FRONTEND (React/Vite)
 │   └── web/dashboard/src/
 │       ├── App.tsx                 # Main layout, navigation, state

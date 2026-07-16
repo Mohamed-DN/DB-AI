@@ -15,8 +15,8 @@ interface GrafanaDashboardProps {
  * GrafanaDashboard - Embeds Grafana dashboards or panels via iframe
  * 
  * Usage:
- *   <GrafanaDashboard dashboardUid="nexpay-capacity" />
- *   <GrafanaDashboard dashboardUid="nexpay-main" panelId={2} />
+ *   <GrafanaDashboard dashboardUid="m-dn-capacity" />
+ *   <GrafanaDashboard dashboardUid="m-dn-main" panelId={2} />
  */
 export const GrafanaDashboard: React.FC<GrafanaDashboardProps> = ({
     dashboardUid,

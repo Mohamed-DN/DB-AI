@@ -3,7 +3,7 @@
     "service_info": {
         "name": "Gestione Carte di Credito",
         "service_now_id": "SN_APP_00912",
-        "snow_group": "DBA_OPERATIONS_NEXPAY",
+        "snow_group": "DBA_OPERATIONS_M-DN",
         "status": "ACTIVE | INACTIVE | DEPRECATED",
         "criticality": "HIGH | MEDIUM | LOW",
         "business_unit": "Pagamenti Digitali"
@@ -11,16 +11,16 @@
     "contacts": {
         "bao": {
             "name": "Mario Rossi",
-            "email": "mario.rossi@nexpay.example",
+            "email": "mario.rossi@m-dn.it",
             "uigp_id": "UIGP_12345"
         },
         "bao_backup": {
             "name": "Luigi Verdi",
-            "email": "luigi.verdi@nexpay.example"
+            "email": "luigi.verdi@m-dn.it"
         },
-        "dl_team": "dl_carte_ops@nexpay.example",
+        "dl_team": "dl_carte_ops@m-dn.it",
         "reperibilita_number": "+39 335 9988776",
-        "escalation_manager": "anna.bianchi@nexpay.example"
+        "escalation_manager": "anna.bianchi@m-dn.it"
     },
     "technical_mapping": [
         {

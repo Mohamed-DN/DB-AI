@@ -16,7 +16,7 @@ graphite_port: 2003
 
 # MongoDB for history (optional)
 mongo_uri: "${MONGO_URI:-mongodb://admin:change_me@localhost:28017/}"
-mongo_db: "nexpay_cmdb_v2"
+mongo_db: "m-dn_cmdb_v2"
 
 # Default collection interval (seconds)
 default_interval: 3600

@@ -81,7 +81,7 @@ async def read_root():
     <!DOCTYPE html>
     <html>
     <head>
-        <title>Nexpay AI CMDB Dashboard</title>
+        <title>M-DN AI CMDB Dashboard</title>
         <style>
             body {{ font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #f0f2f5; color: #333; }}
             .container {{ max-width: 1000px; margin: 40px auto; padding: 20px; }}
@@ -104,7 +104,7 @@ async def read_root():
     </head>
     <body>
         <div class="container">
-            <h1>🚀 Nexpay AI CMDB Dashboard</h1>
+            <h1>🚀 M-DN AI CMDB Dashboard</h1>
             
             <div class="status-banner">
                 System Status: {status}
@@ -180,24 +180,24 @@ async def set_system_status(item: dict):
     suffix = os.getenv('GATEWAY_SUFFIX', '2')
     
     lab_containers = [
-        f"nexpay-mongodb{suffix}",
-        f"nexpay-redis{suffix}",
-        f"nexpay-ollama{suffix}",
-        f"nexpay-qdrant{suffix}",
-        f"nexpay-gw-milano{suffix}",
-        f"nexpay-gw-bratislava{suffix}",
-        f"nexpay-gw-cairo{suffix}",
-        f"nexpay-pg-milano-prod{suffix}",
-        f"nexpay-pg-milano-dev{suffix}",
-        f"nexpay-pg-milano-stg{suffix}",
-        f"nexpay-pg-bratislava-prod{suffix}",
-        f"nexpay-pg-bratislava-dev{suffix}",
-        f"nexpay-oracle-cairo-primary{suffix}",
-        f"nexpay-oracle-cairo-replica{suffix}",
-        f"nexpay-mongo-express{suffix}",
-        f"nexpay-grafana{suffix}",
-        f"nexpay-prometheus{suffix}",
-        f"nexpay-langfuse{suffix}",
+        f"m-dn-mongodb{suffix}",
+        f"m-dn-redis{suffix}",
+        f"m-dn-ollama{suffix}",
+        f"m-dn-qdrant{suffix}",
+        f"m-dn-gw-milano{suffix}",
+        f"m-dn-gw-bratislava{suffix}",
+        f"m-dn-gw-cairo{suffix}",
+        f"m-dn-pg-milano-prod{suffix}",
+        f"m-dn-pg-milano-dev{suffix}",
+        f"m-dn-pg-milano-stg{suffix}",
+        f"m-dn-pg-bratislava-prod{suffix}",
+        f"m-dn-pg-bratislava-dev{suffix}",
+        f"m-dn-oracle-cairo-primary{suffix}",
+        f"m-dn-oracle-cairo-replica{suffix}",
+        f"m-dn-mongo-express{suffix}",
+        f"m-dn-grafana{suffix}",
+        f"m-dn-prometheus{suffix}",
+        f"m-dn-langfuse{suffix}",
     ]
     
     docker_cmd = shutil.which("docker") or "/usr/local/bin/docker"

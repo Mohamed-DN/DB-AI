@@ -8,12 +8,12 @@ try:
     print("--- Listing Databases ---")
     print(client.list_database_names())
     
-    db_v2 = client["nexpay_cmdb_v2"]
-    print("\n--- CONTENT OF nexpay_cmdb_v2.oem_instances ---")
+    db_v2 = client["m-dn_cmdb_v2"]
+    print("\n--- CONTENT OF m-dn_cmdb_v2.oem_instances ---")
     instances = list(db_v2.oem_instances.find())
     pprint(instances)
     
-    print("\n--- CONTENT OF nexpay_cmdb_v2.databases (first 3) ---")
+    print("\n--- CONTENT OF m-dn_cmdb_v2.databases (first 3) ---")
     dbs = list(db_v2.databases.find().limit(3))
     pprint(dbs)
     

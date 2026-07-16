@@ -79,7 +79,7 @@ class CollectorConfig:
     
     # MongoDB settings
     mongo_uri: str = "mongodb://admin:change_me@localhost:28017/"
-    mongo_db: str = "nexpay_cmdb_v2"
+    mongo_db: str = "m-dn_cmdb_v2"
     
     # VictoriaMetrics Graphite endpoint
     graphite_host: str = "localhost"
@@ -115,7 +115,7 @@ def discover_checkmk_from_gateways(mongo_uri: str, mongo_db: str) -> List[CheckM
             gw_id = gw.get("_id", "unknown")
             datacenter = gw.get("datacenter", gw.get("location", "unknown"))
             checkmk_port = gw.get("checkmk_port", 8080)
-            checkmk_site = gw.get("checkmk_site", "nexpay_monitor")
+            checkmk_site = gw.get("checkmk_site", "m-dn_monitor")
             checkmk_user = gw.get("checkmk_user", os.getenv("CHECKMK_USER", "cmkadmin"))
             checkmk_pass = gw.get("checkmk_password", os.getenv("CHECKMK_PASSWORD", "change_me"))
             
@@ -185,7 +185,7 @@ def get_default_config() -> CollectorConfig:
     """Load configuration strictly from MongoDB gateways"""
     
     mongo_uri = os.getenv("MONGO_URI", "mongodb://admin:change_me@localhost:28017/")
-    mongo_db = os.getenv("MONGO_DB", "nexpay_cmdb_v2")
+    mongo_db = os.getenv("MONGO_DB", "m-dn_cmdb_v2")
     
     # ALWAYS try to discover from MongoDB gateways collection
     # This aligns with user requirement: "pescare i nomi delle machine da mongo"

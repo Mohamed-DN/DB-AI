@@ -42,7 +42,7 @@ class SyncMongoService:
             password = os.getenv("MONGO_PASSWORD", "change_me")
             self.connection_string = f"mongodb://{user}:{password}@{host}:{port}/?authSource=admin"
             
-        self.db_name = os.getenv("MONGODB_DB", "nexpay_cmdb_v2")
+        self.db_name = os.getenv("MONGODB_DB", "m-dn_cmdb_v2")
         
         # Create sync client
         self.client = MongoClient(self.connection_string, serverSelectionTimeoutMS=5000)

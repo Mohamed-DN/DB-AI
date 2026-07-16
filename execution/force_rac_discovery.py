@@ -6,8 +6,8 @@ import os
 sys.stdout.reconfigure(encoding='utf-8')
 
 # Set environment for valid connections
-os.environ["MONGODB_DB"] = "nexpay_cmdb_v2"
-os.environ["MONGO_CONTAINER"] = "nexpay-mongodb"
+os.environ["MONGODB_DB"] = "m-dn_cmdb_v2"
+os.environ["MONGO_CONTAINER"] = "m-dn-mongodb"
 os.environ["MONGO_USERNAME"] = "admin"
 os.environ["MONGO_PASSWORD"] = "change_me" # PyMongo uses this
 
@@ -23,7 +23,7 @@ def force_discovery():
         {"ip_address": "192.168.56.102", "hostname": "rac2", "ssh_user": "root", "db_port": 1521}
     ]
     
-    gateway_id = "nexpay-gw-cairo"
+    gateway_id = "m-dn-gw-cairo"
     
     for host in target_hosts:
         print(f"\n🔍 Scanning {host['ip_address']}...")

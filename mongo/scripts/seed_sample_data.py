@@ -75,7 +75,7 @@ def seed_sample_data():
             "nodes": [
                 {
                     "node_name": "pgprod01-primary",
-                    "hostname": "pgprod01.nexpay.local",
+                    "hostname": "pgprod01.m-dn.local",
                     "host_ip": "203.0.113.10",
                     "role": "PRIMARY",
                     "status": "OPEN"
@@ -109,8 +109,8 @@ def seed_sample_data():
                 "status": "ACTIVE"
             },
             "contacts": {
-                "bao": {"name": "Mario Rossi", "email": "mario.rossi@nexpay.example"},
-                "dl_team": "dl_carte_ops@nexpay.example",
+                "bao": {"name": "Mario Rossi", "email": "mario.rossi@m-dn.it"},
+                "dl_team": "dl_carte_ops@m-dn.it",
                 "reperibilita_number": "+39 335 9988776",
                 "snow_group": "DBA-Oracle-Prod"
             },
@@ -139,7 +139,7 @@ def seed_sample_data():
         {
             "_id": "gateway02",
             "location": {"country": "Italy", "city": "Milan", "datacenter": "DC1"},
-            "info": {"ip_address": "198.51.100.5", "hostname": "gateway02.nexpay.local"},
+            "info": {"ip_address": "198.51.100.5", "hostname": "gateway02.m-dn.local"},
             "accessible_hosts": ["198.51.100.0/24", "203.0.113.0/24"]
         }
     ]

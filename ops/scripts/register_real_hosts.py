@@ -5,7 +5,7 @@ import requests
 import subprocess
 import json
 
-BASE_URL = "http://localhost:8080/nexpay_monitor/check_mk/api/1.0"
+BASE_URL = "http://localhost:8080/m-dn_monitor/check_mk/api/1.0"
 HEADERS = {
     "Authorization": "Bearer cmkadmin change_me",
     "Content-Type": "application/json",
@@ -13,10 +13,10 @@ HEADERS = {
 }
 
 CONTAINERS = [
-    "nexpay-pg-milano-prod2", "nexpay-pg-milano-dev2", 
-    "nexpay-pg-bratislava-prod2", "nexpay-pg-bratislava-dev2",
-    "nexpay-oracle-cairo-primary2", "nexpay-oracle-cairo-replica2",
-    "nexpay-mongodb2", "nexpay-ollama2"
+    "m-dn-pg-milano-prod2", "m-dn-pg-milano-dev2", 
+    "m-dn-pg-bratislava-prod2", "m-dn-pg-bratislava-dev2",
+    "m-dn-oracle-cairo-primary2", "m-dn-oracle-cairo-replica2",
+    "m-dn-mongodb2", "m-dn-ollama2"
 ]
 
 def get_ip(container):

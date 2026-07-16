@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --nexpay-primary: #00A6FB;
-  --nexpay-secondary: #6EE7B7;
-  --nexpay-dark: #0a0f1a;
-  --nexpay-surface: #111827;
-  --nexpay-border: #1f2937;
+  --m-dn-primary: #00A6FB;
+  --m-dn-secondary: #6EE7B7;
+  --m-dn-dark: #0a0f1a;
+  --m-dn-surface: #111827;
+  --m-dn-border: #1f2937;
 }
 
 body {
