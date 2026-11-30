@@ -118,3 +118,13 @@ To achieve the **Future Architecture** (3 Gateways, Redis, 4 Sources), the work 
 
 > _"From Chaos to Order" - Built for M-DN by the Advanced Agentic Coding Team_
 
+
+<!-- BEGIN MOHAMED-DN PROJECT CONTEXT -->
+## Project context
+
+DB-AI explores how inventory and AI assistance can support DBA work. It is a separate project under development, not an implemented NeroOS service or a production-autonomous DBA.
+
+Related work: [PG-DN scripts](https://github.com/Mohamed-DN/PG-DN_scripts) (PostgreSQL diagnostics) · [Oracle DBA Lab](https://github.com/Mohamed-DN/dba_oracle_lab) (Oracle operations).
+
+[About Mohamed and the full project map](https://github.com/Mohamed-DN)
+<!-- END MOHAMED-DN PROJECT CONTEXT -->
