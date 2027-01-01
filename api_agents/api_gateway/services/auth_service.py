@@ -15,7 +15,7 @@ from ..models.user import (
 )
 
 # Configuration
-SECRET_KEY = os.getenv("JWT_SECRET_KEY", "change_me")
+SECRET_KEY = os.environ["JWT_SECRET_KEY"]
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("JWT_EXPIRE_MINUTES", "480"))  # 8 hours default
 
@@ -35,7 +35,7 @@ class AuthService:
             if not self.mongo_uri:
                 # Fallback: build from individual components
                 user = os.getenv("MONGO_USERNAME", "admin")
-                password = os.getenv("MONGO_PASSWORD", "change_me")
+                password = os.environ["MONGO_PASSWORD"]
                 host = os.getenv("MONGODB_HOST", "localhost")
                 port = os.getenv("MONGODB_PORT", "28017")
                 self.mongo_uri = f"mongodb://{user}:{password}@{host}:{port}/?authSource=admin"
@@ -219,11 +219,11 @@ class AuthService:
                 email="admin@m-dn.lab",
                 full_name="System Administrator",
                 role=UserRole.ADMIN,
-                password="change_me",  # Should be changed immediately
+                password=os.environ["ADMIN_INITIAL_PASSWORD"],
                 databases_scope=["*"],
                 is_active=True
             ))
-            print("⚡ Created default admin user (username: admin, password: change_me)")
+            print("⚡ Created default admin user (username: admin, password: ADMIN_INITIAL_PASSWORD)")
             print("⚠️  Please change the default password immediately!")
 
 

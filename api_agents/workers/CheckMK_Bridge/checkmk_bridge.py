@@ -18,7 +18,7 @@ class CheckMKBridge(BaseWorker):
         super().__init__("CheckMK_Bridge")
         self.base_url = os.getenv("CHECKMK_URL", "http://localhost:8080/m-dn_monitor/check_mk/api/1.0")
         self.username = os.getenv("CHECKMK_USER", "cmkadmin")
-        self.password = os.getenv("CHECKMK_PASSWORD", "change_me")
+        self.password = os.getenv("CHECKMK_PASSWORD", "")
         self.mongo = MongoService()
         
         self.headers = {

@@ -78,7 +78,7 @@ class CollectorConfig:
     instances: List[CheckMKInstance] = field(default_factory=list)
     
     # MongoDB settings
-    mongo_uri: str = "mongodb://admin:change_me@localhost:28017/"
+    mongo_uri: str = f"mongodb://admin:{os.getenv('MONGO_PASSWORD', '')}@localhost:28017/"
     mongo_db: str = "m-dn_cmdb_v2"
     
     # VictoriaMetrics Graphite endpoint
@@ -117,7 +117,7 @@ def discover_checkmk_from_gateways(mongo_uri: str, mongo_db: str) -> List[CheckM
             checkmk_port = gw.get("checkmk_port", 8080)
             checkmk_site = gw.get("checkmk_site", "m-dn_monitor")
             checkmk_user = gw.get("checkmk_user", os.getenv("CHECKMK_USER", "cmkadmin"))
-            checkmk_pass = gw.get("checkmk_password", os.getenv("CHECKMK_PASSWORD", "change_me"))
+            checkmk_pass = gw.get("checkmk_password", os.getenv("CHECKMK_PASSWORD", ""))
             
             # Multi-protocol support fields
             checkmk_version = gw.get("checkmk_version", "2.x")
@@ -184,7 +184,7 @@ def discover_checkmk_from_gateways(mongo_uri: str, mongo_db: str) -> List[CheckM
 def get_default_config() -> CollectorConfig:
     """Load configuration strictly from MongoDB gateways"""
     
-    mongo_uri = os.getenv("MONGO_URI", "mongodb://admin:change_me@localhost:28017/")
+    mongo_uri = os.getenv("MONGO_URI", f"mongodb://admin:{os.getenv('MONGO_PASSWORD', '')}@localhost:28017/")
     mongo_db = os.getenv("MONGO_DB", "m-dn_cmdb_v2")
     
     # ALWAYS try to discover from MongoDB gateways collection

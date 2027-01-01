@@ -5,9 +5,9 @@ import pymongo
 import bcrypt
 
 # MongoDB connection
-MONGO_URI = os.getenv("MONGO_URI", "mongodb://admin:change_me@localhost:28017/?authSource=admin")
+MONGO_URI = os.getenv("MONGO_URI", f"mongodb://admin:{os.getenv('MONGO_PASSWORD', '')}@localhost:28017/?authSource=admin")
 DB_NAME = "m-dn_cmdb_v2"
-NEW_PASSWORD = "change_me"
+NEW_PASSWORD = os.environ["ADMIN_INITIAL_PASSWORD"]
 
 def main():
     try:

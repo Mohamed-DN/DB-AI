@@ -26,7 +26,7 @@ class MongoProxy:
         self.container = os.environ.get("MONGO_CONTAINER", "m-dn-mongodb")
         self.database = os.environ.get("MONGODB_DB", "m-dn_cmdb")
         mongo_user = os.environ.get("MONGO_USERNAME", "admin")
-        mongo_pass = os.environ.get("MONGO_PASSWORD", "change_me")
+        mongo_pass = os.environ["MONGO_PASSWORD"]
         self.auth_args = ["--username", mongo_user, "--password", mongo_pass, "--authenticationDatabase", "admin"]
     
     def execute_eval(self, eval_js):

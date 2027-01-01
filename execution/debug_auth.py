@@ -24,7 +24,7 @@ async def test_auth():
         
         if user:
             print(f"   ✅ Admin found: {user.username}")
-            print(f"   Auth verify: {auth.verify_password('change_me', user.password_hash)}")
+            print(f"   Auth verify: {auth.verify_password(os.environ['ADMIN_INITIAL_PASSWORD'], user.password_hash)}")
         else:
             print("   ❌ Admin user NOT found!")
             

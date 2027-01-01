@@ -1,8 +1,9 @@
 """Insert Oracle RAC nodes and PDBs into MongoDB inventory"""
+import os
 from pymongo import MongoClient
 from datetime import datetime
 
-c = MongoClient('localhost', 28017, username='admin', password='change_me')
+c = MongoClient('localhost', 28017, username='admin', password=os.environ['MONGO_PASSWORD'])
 db = c['m-dn_cmdb_v2']
 
 # First, clear any old Oracle entries

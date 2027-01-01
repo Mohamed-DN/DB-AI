@@ -1,9 +1,10 @@
+import os
 import pymongo
 from pprint import pprint
 
 try:
     # Connect
-    client = pymongo.MongoClient("mongodb://admin:change_me@localhost:28017/?authSource=admin")
+    client = pymongo.MongoClient(f"mongodb://admin:{os.environ['MONGO_PASSWORD']}@localhost:28017/?authSource=admin")
     
     print("--- Listing Databases ---")
     print(client.list_database_names())

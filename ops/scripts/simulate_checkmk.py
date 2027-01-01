@@ -1,6 +1,7 @@
 """
 CheckMK Simulator - Populates local CheckMK with 2000+ mock hosts
 """
+import os
 import requests
 import time
 import random
@@ -8,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 BASE_URL = "http://localhost:8080/m-dn_monitor/check_mk/api/1.0"
 USERNAME = "cmkadmin"
-PASSWORD = "change_me"
+PASSWORD = os.environ["CHECKMK_PASSWORD"]
 HEADERS = {
     "Authorization": f"Bearer {USERNAME} {PASSWORD}",
     "Content-Type": "application/json",

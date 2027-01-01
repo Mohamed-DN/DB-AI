@@ -1,8 +1,9 @@
 """Update MongoDB with correct Oracle configuration"""
+import os
 from pymongo import MongoClient
 from datetime import datetime
 
-MONGO_URI = "mongodb://admin:change_me@localhost:28017/"
+MONGO_URI = f"mongodb://admin:{os.environ['MONGO_PASSWORD']}@localhost:28017/"
 MONGO_DB = "m-dn_cmdb_v2"
 
 updates = [

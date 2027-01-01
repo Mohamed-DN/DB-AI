@@ -66,7 +66,7 @@ class ScraperConfig:
     graphite_port: int = 2003
     
     # MongoDB for target discovery
-    mongo_uri: str = "mongodb://admin:change_me@localhost:28017/"
+    mongo_uri: str = f"mongodb://admin:{os.getenv('MONGO_PASSWORD', '')}@localhost:28017/"
     mongo_db: str = "m-dn_cmdb_v2"
     discover_from_mongo: bool = True
     
@@ -668,7 +668,7 @@ def main():
         config.targets = discover_targets_from_mongo(args.mongo_uri, args.mongo_db)
     else:
         # Try default MongoDB
-        mongo_uri = os.getenv("MONGO_URI", "mongodb://admin:change_me@localhost:28017/")
+        mongo_uri = os.getenv("MONGO_URI", f"mongodb://admin:{os.getenv('MONGO_PASSWORD', '')}@localhost:28017/")
         config.targets = discover_targets_from_mongo(mongo_uri, args.mongo_db)
     
     if not config.targets:

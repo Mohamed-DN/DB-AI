@@ -88,7 +88,7 @@ EXIT;
         
         # Execute
         result = subprocess.run(
-            f'docker exec {container} sqlplus -S sys/change_me as sysdba @{sql_file}',
+            f'docker exec {container} sqlplus -S sys/{os.environ["DB_ADMIN_PASSWORD"]} as sysdba @{sql_file}',
             shell=True, capture_output=True, text=True, timeout=30
         )
         

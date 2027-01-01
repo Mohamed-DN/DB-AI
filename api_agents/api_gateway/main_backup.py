@@ -295,7 +295,7 @@ def connect_db(db_name, mode="sql"):
                 cmd = f'start cmd /k "docker exec -it {container} bash"'
             else: # sql
                 if engine == 'ORACLE':
-                    cmd = f'start cmd /k "docker exec -it {container} sqlplus sys/change_me as sysdba"'
+                    cmd = f'start cmd /k "docker exec -it {container} sqlplus sys/{os.environ["DB_ADMIN_PASSWORD"]} as sysdba"'
                 elif engine == 'POSTGRES':
                     cmd = f'start cmd /k "docker exec -it {container} psql -U postgres"'
                 else:

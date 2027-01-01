@@ -4,10 +4,11 @@ Seed VirtualBox Oracle VMs in MongoDB
 Aggiunge le VM VirtualBox Oracle alla collection inventory_databases
 per l'auto-discovery del monitoring.
 """
+import os
 from pymongo import MongoClient
 from datetime import datetime
 
-MONGO_URI = "mongodb://admin:change_me@localhost:28017/"
+MONGO_URI = f"mongodb://admin:{os.environ['MONGO_PASSWORD']}@localhost:28017/"
 MONGO_DB = "m-dn_cmdb_v2"
 
 VMS = [

@@ -21,7 +21,7 @@ from prometheus_client import (
 # Configuration
 CHECKMK_URL = os.getenv("CHECKMK_URL", "http://localhost:8080/m-dn_monitor/check_mk/api/1.0")
 CHECKMK_USER = os.getenv("CHECKMK_USER", "cmkadmin")
-CHECKMK_PASSWORD = os.getenv("CHECKMK_PASSWORD", "change_me")
+CHECKMK_PASSWORD = os.getenv("CHECKMK_PASSWORD", "")
 EXPORTER_PORT = int(os.getenv("CHECKMK_EXPORTER_PORT", "9106"))
 
 # Prometheus Registry

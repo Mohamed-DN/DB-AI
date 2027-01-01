@@ -3,7 +3,7 @@ import os
 from pprint import pprint
 
 # Connect to MongoDB
-client = MongoClient('localhost', 28017, username='admin', password='change_me', authSource='admin')
+client = MongoClient('localhost', 28017, username='admin', password=os.environ['MONGO_PASSWORD'], authSource='admin')
 db = client.m-dn_cmdb_v2
 collection = db.inventory_databases
 

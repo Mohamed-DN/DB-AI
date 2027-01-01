@@ -1,13 +1,14 @@
 """
 Register Real Hosts in CheckMK
 """
+import os
 import requests
 import subprocess
 import json
 
 BASE_URL = "http://localhost:8080/m-dn_monitor/check_mk/api/1.0"
 HEADERS = {
-    "Authorization": "Bearer cmkadmin change_me",
+    "Authorization": f"Bearer cmkadmin {os.environ['CHECKMK_PASSWORD']}",
     "Content-Type": "application/json",
     "Accept": "application/json"
 }

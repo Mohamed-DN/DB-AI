@@ -25,7 +25,7 @@ from api_agents.workers.discovery.discovery_agent import DiscoveryAgent
 
 def clean_and_discover():
     # 1. Connect and Clean
-    c = MongoClient('localhost', 28017, username='admin', password='change_me')
+    c = MongoClient('localhost', 28017, username='admin', password=os.environ['MONGO_PASSWORD'])
     db = c['m-dn_cmdb_v2']
     
     deleted = db.inventory_databases.delete_many({})

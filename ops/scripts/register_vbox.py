@@ -1,8 +1,9 @@
+import os
 import pymongo
 from datetime import datetime
 
 # Connect
-client = pymongo.MongoClient("mongodb://admin:change_me@localhost:28017/?authSource=admin")
+client = pymongo.MongoClient(f"mongodb://admin:{os.environ['MONGO_PASSWORD']}@localhost:28017/?authSource=admin")
 db = client["m-dn_cmdb_v2"]
 
 # 1. Register Tunneled OEM

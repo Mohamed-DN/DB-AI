@@ -4,7 +4,7 @@ import os
 
 def ensure_gateway():
     print("🔌 Connecting to MongoDB...")
-    client = MongoClient("mongodb://admin:change_me@localhost:28017/")
+    client = MongoClient(f"mongodb://admin:{os.environ['MONGO_PASSWORD']}@localhost:28017/")
     db = client["m-dn_cmdb_v2"]
     
     gateway_cairo = {

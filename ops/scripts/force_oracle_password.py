@@ -1,11 +1,14 @@
 """
 Test common Oracle passwords and force reset if needed
 """
+import os
 import oracledb
 import paramiko
 import time
 
 COMMON_PASSWORDS = ['Oracle123', 'oracle', 'Welcome1', 'welcome1', 'oracle123', 'Password1', 'root']
+NEW_PASSWORD = os.environ['ORACLE_SYSTEM_PASSWORD']
+
 VM_CONFIG = {
     'host': '127.0.0.1',
     'port': 2521,
@@ -57,12 +60,12 @@ try:
     # More robust SQL command with proper formatting
     commands = [
         "export ORACLE_SID=cdbrac1",
-        "echo 'ALTER USER system IDENTIFIED BY change_me;' | sqlplus -s / as sysdba",
-        "echo 'ALTER SESSION SET CONTAINER=FREEPDB1; ALTER USER system IDENTIFIED BY change_me;' | sqlplus -s / as sysdba"
+        f"echo 'ALTER USER system IDENTIFIED BY {NEW_PASSWORD};' | sqlplus -s / as sysdba",
+        f"echo 'ALTER SESSION SET CONTAINER=FREEPDB1; ALTER USER system IDENTIFIED BY {NEW_PASSWORD};' | sqlplus -s / as sysdba"
     ]
     
     for cmd in commands:
-        print(f"  🔧 Executing: {cmd[:60]}...")
+        print("  🔧 Executing SQL step...")
         stdin, stdout, stderr = ssh.exec_command(cmd, timeout=20)
         output = stdout.read().decode('utf-8', errors='ignore')
         
@@ -74,12 +77,12 @@ try:
     ssh.close()
     
     print("\n  ✅ Password reset commands executed")
-    print("  🔄 Testing new password 'change_me'...")
+    print("  🔄 Testing new password...")
     
     # Test new password
     dsn = f"{VM_CONFIG['host']}:{VM_CONFIG['port']}/{VM_CONFIG['service']}"
-    conn = oracledb.connect(user='system', password='change_me', dsn=dsn)
-    print(f"\n  🎉 SUCCESS! New password 'change_me' works!")
+    conn = oracledb.connect(user='system', password=NEW_PASSWORD, dsn=dsn)
+    print("\n  🎉 SUCCESS! New password works!")
     conn.close()
     
 except Exception as e:

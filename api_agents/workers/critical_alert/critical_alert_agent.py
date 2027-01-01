@@ -167,7 +167,7 @@ class CriticalAlertAgent:
         self.databases = []
         self.alerts_sent = []
         self.default_pg_user = os.getenv("POSTGRES_USER", "postgres")
-        self.default_pg_password = os.getenv("POSTGRES_PASSWORD", "change_me")
+        self.default_pg_password = os.getenv("POSTGRES_PASSWORD", "")
         self.default_pg_db = os.getenv("POSTGRES_DB", "postgres")
         
         # Connect to MongoDB via SyncMongoService

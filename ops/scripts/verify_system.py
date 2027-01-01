@@ -40,7 +40,7 @@ def check_frontend():
         return False
 
 def check_mongo():
-    uri = "mongodb://admin:change_me@localhost:28017/"
+    uri = f"mongodb://admin:{os.environ['MONGO_PASSWORD']}@localhost:28017/"
     print(f"Testing MongoDB: {uri} ... ", end="")
     try:
         client = MongoClient(uri, serverSelectionTimeoutMS=2000)
@@ -56,7 +56,7 @@ def check_redis():
     port = 7379
     print(f"Testing Redis: {host}:{port} ... ", end="")
     try:
-        r = redis.Redis(host=host, port=port, password="change_me", socket_timeout=2)
+        r = redis.Redis(host=host, port=port, password=os.environ["REDIS_PASSWORD"], socket_timeout=2)
         r.ping()
         print("✅ UP")
         return True

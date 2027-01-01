@@ -11,7 +11,7 @@ global:
 
 # MongoDB connection
 mongodb:
-  uri: "${MONGO_URI:-mongodb://admin:change_me@localhost:28017/}"
+  uri: "${MONGO_URI}"
   database: "${MONGO_DB:-m-dn_cmdb_v2}"
 
 # VictoriaMetrics/Graphite connection
@@ -40,7 +40,7 @@ instances:
     api_mode: "rest_api" # rest_api | livestatus | webapi_legacy
     api_version: "2.x"
     username: "${CHECKMK_USER:-cmkadmin}"
-    password: "${CHECKMK_PASSWORD:-change_me}"
+    password: "${CHECKMK_PASSWORD}"
     enabled: true
 
   # Esempio CheckMK 1.5.x con Livestatus (TCP)

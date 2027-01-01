@@ -1,6 +1,7 @@
+import os
 from pymongo import MongoClient
 try:
-    c = MongoClient('localhost', 28017, username='admin', password='change_me')
+    c = MongoClient('localhost', 28017, username='admin', password=os.environ['MONGO_PASSWORD'])
     db = c['m-dn_cmdb_v2']
     print(f'Total DBs: {db.inventory_databases.count_documents({})}')
     

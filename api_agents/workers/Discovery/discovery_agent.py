@@ -262,8 +262,8 @@ class DatabaseMetadataExtractor:
             credentials.append((user, password))
         
         # Add defaults
-        credentials.append(("postgres", os.getenv("POSTGRES_PASSWORD", "change_me")))
-        credentials.append(("aiauto", os.getenv("AIAUTO_PASSWORD", "change_me")))
+        credentials.append(("postgres", os.getenv("POSTGRES_PASSWORD", "")))
+        credentials.append(("aiauto", os.getenv("AIAUTO_PASSWORD", "")))
         
         last_error = None
         
@@ -392,7 +392,7 @@ class DiscoveryAgent:
     def __init__(self):
         self.mongo = MongoProxy()
         self.default_pg_user = os.getenv("POSTGRES_USER", "postgres")
-        self.default_pg_password = os.getenv("POSTGRES_PASSWORD", "change_me")
+        self.default_pg_password = os.getenv("POSTGRES_PASSWORD", "")
         self.default_ssh_user = os.getenv("SSH_USER", "root")
         self.default_ssh_password = os.getenv("SSH_PASSWORD", "")
         self.default_ssh_key = os.getenv("SSH_KEY_PATH", os.path.expanduser("~/.ssh/id_rsa"))
@@ -406,7 +406,7 @@ class DiscoveryAgent:
             # Use same credentials that worked for insert checks
             # Hardcoded based on what worked in logs (admin/change_me)
             # ideally read from env but fallback to known working
-            client = MongoClient("mongodb://admin:change_me@localhost:28017/")
+            client = MongoClient(f"mongodb://admin:{os.environ['MONGO_PASSWORD']}@localhost:28017/")
             db_name = os.environ.get("MONGODB_DB", "m-dn_cmdb_v2")
             db = client[db_name]
             gateways = list(db.gateways.find({}))
@@ -600,7 +600,7 @@ class DiscoveryAgent:
         # Add defaults requested by user
         credentials.append(("sys", "root"))
         credentials.append(("c##aiauto", "root"))
-        credentials.append(("c##aiauto", "change_me"))
+        credentials.append(("c##aiauto", os.getenv("AIAUTO_PASSWORD", "")))
         
         # Common service names to try
         service_names = ["cdbrac", "pdb1", "ORCL", "XE", "FREE", "ORCLCDB"]
@@ -820,7 +820,7 @@ class DiscoveryAgent:
         # Try PyMongo direct insertion first (more reliable for large docs)
         try:
             from pymongo import MongoClient
-            client = MongoClient("mongodb://admin:change_me@localhost:28017/")
+            client = MongoClient(f"mongodb://admin:{os.environ['MONGO_PASSWORD']}@localhost:28017/")
             db = client["m-dn_cmdb_v2"]
             db.inventory_databases.insert_one(doc)
             

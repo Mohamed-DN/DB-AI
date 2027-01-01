@@ -11,7 +11,7 @@ from pymongo import MongoClient
 MONGO_HOST = os.getenv("MONGODB_HOST", "localhost")
 MONGO_PORT = int(os.getenv("MONGODB_PORT", 28017))
 MONGO_USER = os.getenv("MONGO_USERNAME", "admin")
-MONGO_PASS = os.getenv("MONGO_PASSWORD", "change_me")
+MONGO_PASS = os.environ["MONGO_PASSWORD"]
 MONGO_DB = os.getenv("MONGODB_DB", "m-dn_cmdb_v2")
 
 print(f"Connecting to MongoDB at {MONGO_HOST}:{MONGO_PORT}...")

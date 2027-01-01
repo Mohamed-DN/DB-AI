@@ -102,7 +102,7 @@ class OEMScraperConfig:
     graphite_port: int = 2003
     
     # MongoDB for discovery
-    mongo_uri: str = "mongodb://admin:change_me@localhost:28017/"
+    mongo_uri: str = f"mongodb://admin:{os.getenv('MONGO_PASSWORD', '')}@localhost:28017/"
     mongo_db: str = "m-dn_cmdb_v2"
     discover_from_mongo: bool = True
     
@@ -784,7 +784,7 @@ def main():
     
     # Discover from MongoDB
     if args.discover_from_mongo or args.mongo_uri:
-        mongo_uri = args.mongo_uri or os.getenv("MONGO_URI", "mongodb://admin:change_me@localhost:28017/")
+        mongo_uri = args.mongo_uri or os.getenv("MONGO_URI", f"mongodb://admin:{os.getenv('MONGO_PASSWORD', '')}@localhost:28017/")
         config.oracle_targets.extend(discover_oracle_from_mongo(mongo_uri, "m-dn_cmdb_v2"))
     
     if not config.oracle_targets and not config.oem_servers:

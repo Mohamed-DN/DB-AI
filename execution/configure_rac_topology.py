@@ -1,9 +1,10 @@
+import os
 from pymongo import MongoClient
 import datetime
 import sys
 
 try:
-    client = MongoClient('localhost', 28017, username='admin', password='change_me')
+    client = MongoClient('localhost', 28017, username='admin', password=os.environ['MONGO_PASSWORD'])
     db = client.m-dn_cmdb_v2
     collection = db.inventory_databases
 except Exception as e:

@@ -9,7 +9,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 os.environ["MONGODB_DB"] = "m-dn_cmdb_v2"
 os.environ["MONGO_CONTAINER"] = "m-dn-mongodb"
 os.environ["MONGO_USERNAME"] = "admin"
-os.environ["MONGO_PASSWORD"] = "change_me" # PyMongo uses this
+os.environ["MONGO_PASSWORD"]  # must be set before this script runs
 
 from api_agents.workers.discovery.discovery_agent import DiscoveryAgent
 

@@ -10,13 +10,15 @@ RUN apt-get update && apt-get install -y \
 
 # Configurazione SSH
 RUN mkdir /var/run/sshd
-RUN echo 'root:change_me' | chpasswd
+# Lab only: an SSH gateway on the local network
+ARG GATEWAY_PASSWORD
+RUN test -n "$GATEWAY_PASSWORD" && echo "root:$GATEWAY_PASSWORD" | chpasswd
 RUN sed -i 's/#PermitRootLogin prohibit-password/PermitRootLogin yes/' /etc/ssh/sshd_config
 RUN sed -i 's/#PasswordAuthentication yes/PasswordAuthentication yes/' /etc/ssh/sshd_config
 
 # Creazione utente service_audit (read-only)
 RUN useradd -m -s /bin/bash service_audit
-RUN echo 'service_audit:change_me' | chpasswd
+RUN echo "service_audit:$GATEWAY_PASSWORD" | chpasswd
 
 # Creazione directory per chiavi
 RUN mkdir -p /home/service_audit/.ssh

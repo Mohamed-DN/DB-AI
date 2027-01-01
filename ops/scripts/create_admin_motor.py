@@ -1,4 +1,5 @@
 """Create admin user directly with motor and correct bcrypt hash"""
+import os
 import asyncio
 import bcrypt
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -15,7 +16,7 @@ async def create_admin():
     print(f"Hash length: {len(password_hash)}")
     
     # Connect to MongoDB
-    client = AsyncIOMotorClient("mongodb://admin:change_me@localhost:28017/?authSource=admin")
+    client = AsyncIOMotorClient(f"mongodb://admin:{os.environ['MONGO_PASSWORD']}@localhost:28017/?authSource=admin")
     db = client["m-dn_cmdb_v2"]
     
     # Delete existing admin

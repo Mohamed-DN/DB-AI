@@ -103,7 +103,7 @@ export function MonitoringDashboard() {
                 {activeView === 'grafana' && (
                     <div className="absolute bottom-4 right-4 bg-slate-900/90 p-4 rounded-lg text-xs text-slate-400 max-w-xs">
                         Configured for Grafana on port 3003. <br />
-                        Default user: admin / change_me
+                        Default user: admin, password in .env
                     </div>
                 )}
             </div>

@@ -33,7 +33,7 @@ class MongoService:
         host = os.getenv("MONGODB_HOST", "localhost")
         port = os.getenv("MONGODB_PORT", "28017")
         user = os.getenv("MONGO_USERNAME", "admin")
-        password = os.getenv("MONGO_PASSWORD", "change_me")
+        password = os.environ["MONGO_PASSWORD"]
         db_name = os.getenv("MONGODB_DB", "m-dn_cmdb_v2")
         
         self.connection_string = f"mongodb://{user}:{password}@{host}:{port}/?authSource=admin"

@@ -7,7 +7,7 @@ import os
 import json
 
 GRAFANA_URL = "http://localhost:3003/api"
-AUTH = ("admin", os.getenv("GF_SECURITY_ADMIN_PASSWORD", "change_me"))
+AUTH = ("admin", os.getenv("GF_SECURITY_ADMIN_PASSWORD", ""))
 HEADERS = {"Content-Type": "application/json"}
 
 def create_datasource():

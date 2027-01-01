@@ -3,7 +3,7 @@ from datetime import datetime
 import os
 
 # Connect to MongoDB (using default or env var)
-MONGO_URI = os.getenv("MONGO_URI", "mongodb://admin:change_me@localhost:28017/?authSource=admin")
+MONGO_URI = os.getenv("MONGO_URI", f"mongodb://admin:{os.getenv('MONGO_PASSWORD', '')}@localhost:28017/?authSource=admin")
 client = pymongo.MongoClient(MONGO_URI)
 db = client["m-dn_cmdb_v2"]
 

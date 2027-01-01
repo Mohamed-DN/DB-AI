@@ -248,7 +248,7 @@ class EnricherAgent:
     def __init__(self):
         self.mongo = MongoProxy()
         self.default_pg_user = os.getenv("POSTGRES_USER", "postgres")
-        self.default_pg_password = os.getenv("POSTGRES_PASSWORD", "change_me")
+        self.default_pg_password = os.getenv("POSTGRES_PASSWORD", "")
         print("✅ EnricherAgent initialized")
     
     def get_inventory(self) -> List[Dict]:
@@ -320,7 +320,7 @@ class EnricherAgent:
         name = identity.get("db_unique_name", "UNKNOWN")
         host = identity.get("host", "127.0.0.1")
         port = connection.get("port", 7379)
-        password = os.getenv("REDIS_PASSWORD", "change_me")
+        password = os.environ["REDIS_PASSWORD"]
         
         print(f"   🔌 Connecting to Redis: {host}:{port}...")
         enricher = RedisEnricher(host, port, password=password)
@@ -345,7 +345,7 @@ class EnricherAgent:
         host = identity.get("host", "127.0.0.1")
         port = connection.get("port", 28017)
         user = os.getenv("MONGO_USERNAME", "admin")
-        password = os.getenv("MONGO_PASSWORD", "change_me") # Assuming consistent creds
+        password = os.environ["MONGO_PASSWORD"] # Assuming consistent creds
         
         print(f"   🔌 Connecting to MongoDB: {host}:{port}...")
         enricher = MongoEnricher(host, port, user, password)

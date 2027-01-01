@@ -1,4 +1,5 @@
 """Temporary script to create admin user with correct password hash"""
+import os
 import asyncio
 from motor.motor_asyncio import AsyncIOMotorClient
 from passlib.context import CryptContext
@@ -7,7 +8,7 @@ pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 async def create_admin():
     # Connect to MongoDB
-    client = AsyncIOMotorClient("mongodb://admin:change_me@localhost:28017")
+    client = AsyncIOMotorClient(f"mongodb://admin:{os.environ['MONGO_PASSWORD']}@localhost:28017")
     db = client["m-dn_cmdb_v2"]
     
     # Delete existing admin if any
